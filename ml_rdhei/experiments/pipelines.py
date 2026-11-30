@@ -278,8 +278,7 @@ def test_preprocessing_dicom_ad_resnet_50(source_regex: re.Pattern):
 # --- Autoencoder ---
 # - pgm - pixel prediction autoencoder
 def test_preprocessing_autoencoder(source_regex: re.Pattern):
-    loader, _ = dloader.get_loader("../datasets/pgm/test")
-    model = get_custom_model("autoencoder.pth")
+    loader, _ = dloader.get_loader("../datasets/pgm/test", regex=source_regex)
 
     model_fn = partial(
         get_custom_model,
