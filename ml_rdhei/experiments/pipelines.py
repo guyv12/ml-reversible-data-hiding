@@ -299,7 +299,7 @@ def test_preprocessing_autoencoder(source_regex: re.Pattern):
 
 # - pgm - ref pixels compression autoencoder
 def test_preprocessing_autoencoder_compression(source_regex: re.Pattern):
-    loader, _ = dloader.get_loader("../datasets/pgm/test")
+    loader, _ = dloader.get_loader("../datasets/pgm/test", regex=source_regex)
     K = 5
 
     run_preprocessing(
