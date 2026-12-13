@@ -66,7 +66,7 @@ class DicomTrainDataset(ImageDataset):
 def get_loader(dataset_dir: str | Path, regex: re.Pattern | None = None,
                shuffle: bool = True, batch_size: int = 8, num_workers: int = 4) -> tuple[DataLoader, int]:
     # if Ur on Windows, and this runs slow switch 'num_workers' to 0 in the DataLoaders
-    # apparently this is a known headache for Windows machines - bruh
+    # apparently this is a known headache for Windows machines
     
     dataset = GraymapDataset(dataset_dir, regex)
     loader = DataLoader(
